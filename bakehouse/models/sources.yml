@@ -7,8 +7,8 @@ sources:
     schema: bronze
     tables:
       - name: transactions
-        description: "Raw sales transactions, one row per transactionID before dedup"
-        loaded_at_field: _ingested_at
+        config:
+          loaded_at_field: _ingested_at
       - name: franchises
-        description: "Raw franchise dimension"
-        loaded_at_field: _ingested_at
+        config:
+          loaded_at_field: _ingested_at
