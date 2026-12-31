@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: "Cleaned transactions, deduped on transactionID"
+    columns:
+      - name: transactionID
+        description: "Primary key"
+        data_tests:
+          - unique
+          - not_null
+      - name: franchiseID
+        data_tests:
+          - not_null
+      - name: quantity
+        data_tests:
+          - not_null
+      - name: totalPrice
+        data_tests:
+          - not_null
+
+  - name: stg_franchises
+    description: "Cleaned franchise dimension, deduped on franchiseID"
+    columns:
+      - name: franchiseID
+        description: "Primary key"
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,17 @@
+name: 'bakehouse'
+version: '1.0.0'
+config-version: 2
+
+profile: 'bakehouse'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  bakehouse:
+    staging:
+      +materialized: view
+      +schema: silver
+    marts:
+      +materialized: table
+      +schema: gold

@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: fct_sales
+    description: "Fact table at transaction grain"
+    columns:
+      - name: transactionID
+        data_tests:
+          - unique
+          - not_null
+      - name: franchiseID
+        data_tests:
+          - not_null
+
+  - name: dim_franchise
+    description: "Franchise dimension"
+    columns:
+      - name: franchiseID
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: "Date dimension, 2024-05-01 to 2024-05-17"
+    columns:
+      - name: date_key
+        data_tests:
+          - unique
+          - not_null

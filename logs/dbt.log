@@ -1,0 +1,61 @@
+[0m23:27:19.246603 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022851F023C0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002284FAB0CD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022854913890>]}
+
+
+============================== 23:27:19.255133 | b11036a7-981a-4f53-84f2-f97f16ace483 ==============================
+[0m23:27:19.255133 [info ] [MainThread]: Running with dbt=1.12.8
+[0m23:27:19.257315 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'version_check': 'True', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\user\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'invocation_command': 'dbt init bakehouse', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'logs'}
+[0m23:27:19.308419 [info ] [MainThread]: Creating dbt configuration folder at C:\Users\user\.dbt
+[0m23:27:19.312741 [debug] [MainThread]: Starter project path: C:\Users\user\venvs\bakehouse\Lib\site-packages\dbt\include\starter_project
+[0m23:27:19.370326 [info ] [MainThread]: Setting up your profile.
+[0m23:27:48.168200 [debug] [MainThread]: Spark adapter: Setting pyhive.hive logging to ERROR
+[0m23:27:48.168785 [debug] [MainThread]: Spark adapter: Setting thrift.transport logging to ERROR
+[0m23:27:48.169204 [debug] [MainThread]: Spark adapter: Setting thrift.protocol logging to ERROR
+[0m23:28:04.694795 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+
+[0m23:28:04.710857 [error] [MainThread]: Traceback (most recent call last):
+  File "C:\Users\user\venvs\bakehouse\Lib\site-packages\dbt\cli\requires.py", line 198, in wrapper
+    result, success = func(*args, **kwargs)
+                      ~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\venvs\bakehouse\Lib\site-packages\dbt\cli\requires.py", line 144, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\user\venvs\bakehouse\Lib\site-packages\dbt\cli\main.py", line 504, in init
+    results = task.run()
+  File "C:\Users\user\venvs\bakehouse\Lib\site-packages\dbt\task\init.py", line 363, in run
+    self.setup_profile(profile_name)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\user\venvs\bakehouse\Lib\site-packages\dbt\task\init.py", line 265, in setup_profile
+    self.create_profile_from_target(adapter, profile_name=profile_name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\venvs\bakehouse\Lib\site-packages\dbt\task\init.py", line 182, in create_profile_from_target
+    self.create_profile_from_profile_template(profile_template, profile_name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\venvs\bakehouse\Lib\site-packages\dbt\task\init.py", line 166, in create_profile_from_profile_template
+    target = self.generate_target_from_input(prompts, initial_target)
+  File "C:\Users\user\venvs\bakehouse\Lib\site-packages\dbt\task\init.py", line 132, in generate_target_from_input
+    target[key] = click.prompt(
+                  ~~~~~~~~~~~~^
+        text, default=default, hide_input=hide_input, type=type
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\venvs\bakehouse\Lib\site-packages\click\termui.py", line 262, in prompt
+    value = prompt_func(prompt)
+  File "C:\Users\user\venvs\bakehouse\Lib\site-packages\click\termui.py", line 245, in prompt_func
+    raise Abort() from None
+click.exceptions.Abort
+
+[0m23:28:04.714186 [debug] [MainThread]: Command `dbt init` failed at 23:28:04.713699 after 45.85 seconds
+[0m23:28:04.715317 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002285B7C4C30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022858233890>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002285B783CE0>]}
+[0m23:28:04.716021 [debug] [MainThread]: Flushing usage events
+[0m23:28:06.209409 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m00:38:13.303686 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000269194B23C0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002691704CCD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002691BEC3890>]}
+
+
+============================== 00:38:13.316052 | e7a9d108-2e17-4f4c-9151-f6b0f9ca3f18 ==============================
+[0m00:38:13.316052 [info ] [MainThread]: Running with dbt=1.12.8
+[0m00:38:13.317339 [debug] [MainThread]: running dbt with arguments {'maximum_seed_size_mib': '1', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'static_parser': 'True', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\user\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'hints_enabled': 'True', 'invocation_command': 'dbt init bakehouse', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'logs'}
+[0m00:38:13.386895 [info ] [MainThread]: A project called bakehouse already exists here.
+[0m00:38:13.389378 [debug] [MainThread]: Command `dbt init` succeeded at 00:38:13.389152 after 0.48 seconds
+[0m00:38:13.390275 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002691BF6C3E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002691BF7C170>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002691BF027A0>]}
+[0m00:38:13.390903 [debug] [MainThread]: Flushing usage events
+[0m00:38:14.754101 [debug] [MainThread]: An error was encountered while trying to flush usage events

@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Raw ingestion layer from samples.bakehouse"
+    database: workspace
+    schema: bronze
+    tables:
+      - name: transactions
+        description: "Raw sales transactions, one row per transactionID before dedup"
+        loaded_at_field: _ingested_at
+      - name: franchises
+        description: "Raw franchise dimension"
+        loaded_at_field: _ingested_at
