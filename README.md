@@ -3,48 +3,54 @@
 An end-to-end Databricks medallion pipeline for the `samples.bakehouse` dataset, with **dbt** as the transformation layer for Silver and Gold, orchestrated by **Databricks Lakeflow Jobs**.
 
 ## Architecture
+
+```
 samples.bakehouse.sales_transactions / sales_franchises
-|
-v
+        |
+        v
 +-----------------+
-| Bronze (raw) | Lakeflow notebook task -- ingestion + _ingested_at / _source metadata
+| Bronze (raw)    |  Lakeflow notebook task -- ingestion + _ingested_at / _source metadata
 | workspace.bronze.transactions
 | workspace.bronze.franchises
 +--------+--------+
-| dbt sources
-v
+         |  dbt sources
+         v
 +-----------------+
-| Silver (clean) | dbt staging models -- dedup, cast, filter
-| workspace.silver.stg_transactions (view)
-| workspace.silver.stg_franchises (view)
+| Silver (clean)  |  dbt staging models -- dedup, cast, filter
+| workspace.silver.stg_transactions   (view)
+| workspace.silver.stg_franchises     (view)
 +--------+--------+
-| ref()
-v
+         |  ref()
+         v
 +-----------------+
-| Gold (marts) | dbt mart models -- final grain, joins, date spine
-| workspace.gold.fct_sales (table, 3,333 rows)
-| workspace.gold.dim_franchise (table, 48 rows)
-| workspace.gold.dim_date (table, 17 rows, 2024-05-01 -> 2024-05-17)
+| Gold (marts)    |  dbt mart models -- final grain, joins, date spine
+| workspace.gold.fct_sales            (table, 3,333 rows)
+| workspace.gold.dim_franchise        (table, 48 rows)
+| workspace.gold.dim_date             (table, 17 rows, 2024-05-01 -> 2024-05-17)
 +-----------------+
+```
 
 
 ## dbt project structure
-bakehouse/                          <- dbt project root
-|-- dbt_project.yml                 # materialization + schema routing per layer
+
+```
+bakehouse/                       <- dbt project root
+|-- dbt_project.yml              # materialization + schema routing per layer
 |-- macros/
-|   -- generate_schema_name.sql     # overrides dbt default schema concatenation
-|-- models/
-    |-- sources.yml                 # points at workspace.bronze
+|   `-- generate_schema_name.sql # overrides dbt default schema concatenation
+`-- models/
+    |-- sources.yml              # points at workspace.bronze
     |-- staging/
-    | |-- _stg_bakehouse.yml        # 7 tests
-    | |-- stg_transactions.sql      # dedup on transactionID, cast dateTime -> date,
-    | |                             # quantity > 0, totalPrice >= 0
-    | `-- stg_franchises.sql        # dedup on franchiseID, non-null filter
+    |   |-- _stg_bakehouse.yml   # 7 tests
+    |   |-- stg_transactions.sql # dedup on transactionID, cast dateTime -> date,
+    |   |                        # quantity > 0, totalPrice >= 0
+    |   `-- stg_franchises.sql   # dedup on franchiseID, non-null filter
     `-- marts/
-        |-- _marts_bakehouse.yml    # 7 tests
-        |-- fct_sales.sql           # transaction-grain fact
-        |-- dim_franchise.sql       # franchise dimension
-        `-- dim_date.sql            # date spine via SEQUENCE + EXPLODE
+        |-- _marts_bakehouse.yml # 7 tests
+        |-- fct_sales.sql        # transaction-grain fact
+        |-- dim_franchise.sql    # franchise dimension
+        `-- dim_date.sql         # date spine via SEQUENCE + EXPLODE
+```
 
 
 ## Layering decisions
