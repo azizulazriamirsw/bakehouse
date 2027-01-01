@@ -77,7 +77,7 @@ bakehouse/                       <- dbt project root
 | `dim_date` | `date_key` unique + not_null |
 
 ## Running locally
-
+````markdown
 ```bash
 python -m venv ~/venvs/bakehouse
 source ~/venvs/bakehouse/bin/activate      # Windows: & $HOME\venvs\bakehouse\Scripts\Activate.ps1
@@ -88,6 +88,8 @@ export DBT_DATABRICKS_TOKEN="dapi..."      # Windows: $env:DBT_DATABRICKS_TOKEN 
 dbt debug     # connection check
 dbt run       # build 5 models
 dbt test      # run 14 tests
+```
+
 ## Running in Databricks (Lakeflow Job)
 
 The dbt project runs as a native **dbt task** in a Databricks Job:
