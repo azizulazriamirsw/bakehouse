@@ -116,3 +116,17 @@ The dbt task authenticates via the Job run-as identity -- it does not read the l
 ## Not covered (deliberate scope)
 
 Incremental models, snapshots, schema evolution, `packages.yml` / external packages, source freshness, exposures. The project is scoped to demonstrate the dbt transformation layer + Job integration.
+
+## Proof of Execution
+
+**Lakeflow Job — Bronze → dbt task, outcome: SUCCESS**
+
+![Lakeflow Job run — Run_bronze → dbt_silver_gold, both succeeded](docs/screenshots/job-run.png)
+
+**dbt run — 5 models built (2 silver views, 3 gold tables), PASS=5**
+
+![dbt run output](docs/screenshots/dbt-run.png)
+
+**dbt test — 14 data tests, PASS=14**
+
+![dbt test output](docs/screenshots/dbt-tests.png)
