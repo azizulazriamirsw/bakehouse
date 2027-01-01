@@ -131,5 +131,4 @@ Incremental models, snapshots, schema evolution, `packages.yml` / external packa
 
 **dbt test — 14 data tests, PASS=14**
 
-![dbt test output]
-(docs/screenshots/job_run_datatests.png)
+![dbt test output](https://raw.githubusercontent.com/azizulazriamirsw/bakehouse/main/docs/screenshots/job_run_datatests.png)
