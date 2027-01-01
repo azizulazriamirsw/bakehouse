@@ -121,12 +121,12 @@ Incremental models, snapshots, schema evolution, `packages.yml` / external packa
 
 **Lakeflow Job — Bronze → dbt task, outcome: SUCCESS**
 
-![Lakeflow Job run — Run_bronze → dbt_silver_gold, both succeeded](docs/screenshots/job-run-908038253042307.png)
+![Lakeflow Job run — Run_bronze → dbt_silver_gold, both succeeded](docs/screenshots/job_run.png)
 
 **dbt run — 5 models built (2 silver views, 3 gold tables), PASS=5**
 
-![dbt run output](docs/screenshots/job-run-908038253042307-log01-models.png)
+![dbt run output](docs/screenshots/job_run_models.png)
 
 **dbt test — 14 data tests, PASS=14**
 
-![dbt test output](docs/screenshots/job-run-908038253042307-log02-datatests.png)
+![dbt test output](docs/screenshots/job_run_datatests.png)
