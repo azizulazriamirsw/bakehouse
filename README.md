@@ -77,7 +77,7 @@ bakehouse/                       <- dbt project root
 | `dim_date` | `date_key` unique + not_null |
 
 ## Running locally
-````markdown
+
 ```bash
 python -m venv ~/venvs/bakehouse
 source ~/venvs/bakehouse/bin/activate      # Windows: & $HOME\venvs\bakehouse\Scripts\Activate.ps1
